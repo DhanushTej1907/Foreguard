@@ -132,7 +132,3 @@ tests/           simulator, dataset, controller, dashboard regressions
 - `research/RESEARCH_AND_PATENT_REVIEW.md` - current technical/prior-art screen.
 - `MODEL_AUDIT.md` - implementation and evidence audit.
 - `SUBMISSION_CHECKLIST.md` - final submission and demonstration checklist.
-
-## Research position
-
-The defensible claim is narrow: **capacity and stability guards make forecast-driven rerouting more controlled in the synthetic benchmark.** The project does not establish state-of-the-art performance, production readiness, microsecond control latency, PFC-deadlock prevention, or patentability.
