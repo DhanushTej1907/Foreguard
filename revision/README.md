@@ -6,19 +6,20 @@ and `research/benchmark_results_v4.json`); nothing in the project folder is modi
 
 ## Setup
 
-1. This folder sits inside the NeuralFabric repo, and `NF_ROOT` defaults to the repo root. Set it
-   only if the project lives somewhere else:
+1. This folder sits inside the ForeGuard repository (NeuralFabric is the project's earlier name), and
+   `NF_ROOT` defaults to the repo root. Set it only if the project lives somewhere else:
    ```
-   export NF_ROOT=/path/to/NeuralFabric      # folder with config.py, simulation/, checkpoints/
+   export NF_ROOT=/path/to/Foreguard      # folder with config.py, simulation/, checkpoints/
    ```
-2. Install the project requirements plus SciPy: `pip install -r $NF_ROOT/requirements.txt scipy`.
-   The results here were produced with Python 3.13, PyTorch 2.14.1 (CPU), NumPy 2.5.3,
-   SciPy 1.18.1, scikit-learn 1.9.1, NetworkX 3.6.1 and Matplotlib 3.11.2 on a 2-vCPU machine.
+2. Install the tested requirements, which include SciPy: `pip install -r $NF_ROOT/requirements-tested.txt`
+   (or `requirements.txt` plus `scipy`). Most results here were produced on the cloud VM of Section IV-A
+   (2 vCPUs) with Python 3.13, PyTorch 2.14.1 (CPU), NumPy 2.5.3, SciPy 1.18.1, scikit-learn 1.9.1,
+   NetworkX 3.6.1 and Matplotlib 3.11.2.
 
 ## Run
 
 ```
-bash revision/scripts/run_all.sh   # from the repo root; everything, in dependency order (about 1.5-2 h with 2 workers)
+bash revision/scripts/run_all.sh   # from the repo root; review rounds 1-4 in dependency order (about 1.5-2 h with 2 workers)
 python3 revision/scripts/run_exps.py delay  # or one experiment group (see the docstring of run_exps.py)
 ```
 
@@ -27,16 +28,26 @@ skipped, so delete a file to recompute that group. The routing runs are determin
 experiments, 156 runs of the stored benchmark (every strategy, seeds 3000-3001) were reproduced
 exactly (`verify_modelfree.py`, `results/verify_model.jsonl`). Timing results depend on the machine.
 
+`run_all.sh` covers the review rounds 1-4 and the first Round 5 build (`rev5_cap.py`). The later experiments
+are run separately, in the orders given below and in each script's docstring: Round 5 `rev5_capterms` (see
+below), Concern 3 (`c3_*.py`, `results/c3/PROTOCOL.md`), Concern 4 (`c4_sweep.py`, then `c4_analyze.py gate`
+and `summary`, then `c4_clustered.py`; `results/c4/PROTOCOL.md`), Round 6 (`rev6_hostbuf.py run`, `gate`,
+`analyze`) and the load-sweep extensions (`rev7_loadext.py run`, `gate`, `analyze`).
+
 ## Where each part of the paper comes from
 
-Section, table and figure numbers refer to the submitted ForeGuard paper.
+Section, table and figure numbers refer to the final ForeGuard paper. Script comments and generated reports
+(`REPORT.md`, `tables.md`, summaries) keep the table numbers of the review round in which they were written; the
+table below gives the final numbers. Table IV, Table V (apart from the score-without-rules and FlowBender-style
+rows) and Figs. 2, 4, 5, 7 and 9 come from the main project (`research/benchmark_results_v4.json`, built by `research_benchmark.py`; figures and tables
+by `tools/make_paper_assets.py`), not from this folder.
 
 | Paper | Script | Result file(s) |
 |---|---|---|
 | V-A calibration: ECE, reliability diagram (Fig. 3), Platt scaling | `forecast_analysis.py`, `platt_params.py`, `fig_reliability.py` | `forecast_analysis.json`, `platt_params.json` |
-| V-A/V-B test-scenario overlap (leakage) and per-scenario AP / sign test (Table A1) | `leakage_check.py`, `forecast_analysis.py` | `leakage_check.json`, `forecast_analysis.json` |
+| V-A/V-B test-scenario overlap check and per-scenario AP comparison (Table A1) | `leakage_check.py`, `forecast_analysis.py` | `leakage_check.json`, `forecast_analysis.json` |
 | V-C/V-D per-family results, TOST equivalence, family-clustered bootstrap on the stored benchmark (Tables VI, VII) | `analyze_existing.py`, `equiv.py` | `existing_analysis.json`, `equiv.json` |
-| V-D fresh benchmark on unseen traffic seeds 4000-4009 | `run_exps.py replicate`, `equiv.py` | `replicate.jsonl`, `equiv.json` |
+| V-C/V-D benchmark rerun on unseen traffic seeds 4000-4009 (unseen-seed rows of Table VI) | `run_exps.py replicate`, `equiv.py` | `replicate.jsonl`, `equiv.json` |
 | V-E leave-one-rule-out ablation (Fig. 6) | `run_exps.py ablation`, `fig_new.py` | `ablation.jsonl` |
 | V-E sensitivity to alpha, delta, kappa (Table VIII; the M rows come from the project's `research/guard_sweep_v4.json`) | `run_exps.py sweep` | `sweep.jsonl` |
 | V-E routing with Platt-recalibrated probabilities | `run_exps.py platt` | `platt.jsonl` |
