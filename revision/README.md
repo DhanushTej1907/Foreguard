@@ -32,7 +32,8 @@ exactly (`verify_modelfree.py`, `results/verify_model.jsonl`). Timing results de
 are run separately, in the orders given below and in each script's docstring: Round 5 `rev5_capterms` (see
 below), Concern 3 (`c3_*.py`, `results/c3/PROTOCOL.md`), Concern 4 (`c4_sweep.py`, then `c4_analyze.py gate`
 and `summary`, then `c4_clustered.py`; `results/c4/PROTOCOL.md`), Round 6 (`rev6_hostbuf.py run`, `gate`,
-`analyze`) and the load-sweep extensions (`rev7_loadext.py run`, `gate`, `analyze`).
+`analyze`), the load-sweep extensions (`rev7_loadext.py run`, `gate`, `analyze`) and the onset-AP CIs
+(`rev7_onset_ci.py`, after `forecast_analysis.py`; about 4 min).
 
 ## Where each part of the paper comes from
 
@@ -46,6 +47,7 @@ by `tools/make_paper_assets.py`), not from this folder.
 |---|---|---|
 | V-A calibration: ECE, reliability diagram (Fig. 3), Platt scaling | `forecast_analysis.py`, `platt_params.py`, `fig_reliability.py` | `forecast_analysis.json`, `platt_params.json` |
 | V-A/V-B test-scenario overlap check and per-scenario AP comparison (Table A1) | `leakage_check.py`, `forecast_analysis.py` | `leakage_check.json`, `forecast_analysis.json` |
+| V-A onset-AP differences with scenario-bootstrap 95% CIs (table below Table IV; reproduces the two stored contrasts of `research/benchmark_results_v4.json`) | `rev7_onset_ci.py` (analysis only, reads `forecast_analysis_preds.npz`) | `rev7_onset_ci.json` |
 | V-C/V-D per-family results, TOST equivalence, family-clustered bootstrap on the stored benchmark (Tables VI, VII) | `analyze_existing.py`, `equiv.py` | `existing_analysis.json`, `equiv.json` |
 | V-C/V-D benchmark rerun on unseen traffic seeds 4000-4009 (unseen-seed rows of Table VI) | `run_exps.py replicate`, `equiv.py` | `replicate.jsonl`, `equiv.json` |
 | V-E leave-one-rule-out ablation (Fig. 6) | `run_exps.py ablation`, `fig_new.py` | `ablation.jsonl` |

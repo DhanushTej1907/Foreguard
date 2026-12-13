@@ -1,0 +1,91 @@
+{
+ "description": "Onset-AP differences with scenario-bootstrap 95% CIs (the small table below Table IV).",
+ "draws": 2000,
+ "seed": 42,
+ "scenarios": 6,
+ "onset_windows": 20021,
+ "onset_positives": 692,
+ "rows": {
+  "gcn_lstm": {
+   "onset_ap": 0.18440812652444638,
+   "vs_gnn": null,
+   "vs_persistence": {
+    "point": 0.021001599209361593,
+    "ci95": [
+     0.0006204272173598028,
+     0.040433046391388935
+    ],
+    "valid_draws": 2000
+   }
+  },
+  "lstm_only": {
+   "onset_ap": 0.19153829729514935,
+   "vs_gnn": {
+    "point": 0.007130170770702965,
+    "ci95": [
+     -0.024125408967355908,
+     0.022162999160396487
+    ],
+    "valid_draws": 2000
+   },
+   "vs_persistence": {
+    "point": 0.028131769980064558,
+    "ci95": [
+     -0.006112816000577614,
+     0.04111476792212265
+    ],
+    "valid_draws": 2000
+   }
+  },
+  "logistic_regression": {
+   "onset_ap": 0.18035411325771888,
+   "vs_gnn": {
+    "point": -0.004054013266727496,
+    "ci95": [
+     -0.030065379233068207,
+     0.03172233981844946
+    ],
+    "valid_draws": 2000
+   },
+   "vs_persistence": {
+    "point": 0.016947585942634097,
+    "ci95": [
+     0.008564048703374016,
+     0.032560493786229425
+    ],
+    "valid_draws": 2000
+   }
+  },
+  "persistence_continuous": {
+   "onset_ap": 0.1634065273150848,
+   "vs_gnn": {
+    "point": -0.021001599209361593,
+    "ci95": [
+     -0.040433046391388935,
+     -0.0006204272173598269
+    ],
+    "valid_draws": 2000
+   },
+   "vs_persistence": null
+  },
+  "persistence_binary": {
+   "onset_ap": 0.034563708106488185,
+   "vs_gnn": {
+    "point": -0.1498444184179582,
+    "ci95": [
+     -0.1881970292960849,
+     -0.05986075736362256
+    ],
+    "valid_draws": 2000
+   },
+   "vs_persistence": {
+    "point": -0.1288428192085966,
+    "ci95": [
+     -0.1662053715612828,
+     -0.04129074971911632
+    ],
+    "valid_draws": 2000
+   }
+  }
+ }
+}
