@@ -14,10 +14,11 @@ rerouting, a controller with no admission rules, and a FlowBender-style rehash b
 > **About the name.** *NeuralFabric* is the name we originally gave this project. It still appears in some code,
 > comments and file names. The project is now called ForeGuard. It has no connection to the `neuralfabric` package on PyPI.
 
-**Archive (Zenodo).** Every GitHub release is archived on Zenodo. All versions: https://doi.org/10.5281/zenodo.24248336
-(this concept DOI always resolves to the latest release). Earlier releases: `v1.1-revision`
-https://doi.org/10.5281/zenodo.24249491, `v1.0-revision` https://doi.org/10.5281/zenodo.24248337 (missing the raw
-results for Tables A7, A11 and A13).
+**Archive (Zenodo).** The version cited in the paper is `v1.2-revision`, archived at
+https://doi.org/10.5281/zenodo.25144738. All versions: https://doi.org/10.5281/zenodo.24248336 (this concept DOI
+always resolves to the latest release). Earlier releases: `v1.1-revision` https://doi.org/10.5281/zenodo.24249491
+(before the repository cleanup), `v1.0-revision` https://doi.org/10.5281/zenodo.24248337
+(missing the raw results for Tables A7, A11 and A13).
 
 ---
 
@@ -179,7 +180,8 @@ If you use this code, please cite the paper and the archived software.
   author    = {Dhanush Teja, C. M. and Seervi, Divyank and Krish and Agarwal, Srishti and Khekare, Ganesh},
   publisher = {Zenodo},
   year      = {2026},
-  doi       = {10.5281/zenodo.24248336},
+  version   = {v1.2-revision},
+  doi       = {10.5281/zenodo.25144738},
   url       = {https://github.com/DhanushTej1907/Foreguard}
 }
 ```
