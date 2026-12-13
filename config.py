@@ -34,7 +34,7 @@ def check_output_path(path):
 # ─── Topology ─────────────────────────────────────────────────
 TOPOLOGY = {
     "k": 4,                          # Fat-Tree parameter (k=4 -> 20 switches, 16 hosts)
-    "link_capacity_gbps": 10.0,      # Link capacity in Gbps
+    "link_capacity_gbps": 6.0,       # Nominal: 500 packets/tick x 1,500 B per 1-ms tick = 6 Gb/s (metadata only)
     "link_capacity_packets_per_tick": 500,        # Packets per tick; independent of nominal Gbps metadata
     "propagation_delay_us": 0.5,     # Link propagation delay in microseconds
     "buffer_size_packets": 2000,     # Switch output buffer size in packets
